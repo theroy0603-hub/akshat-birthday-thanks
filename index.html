@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You | Akshat Pandey</title>
+
+<style>
+* {box-sizing:border-box}
+
+body {
+ margin:0;
+ min-height:100vh;
+ padding:25px 15px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:linear-gradient(135deg,#fffdf7,#f5ead2);
+ color:#40382b;
+ font-family:Georgia,serif;
+}
+
+.card {
+ width:100%;
+ max-width:430px;
+ text-align:center;
+ padding:32px 22px;
+ background:#fffefa;
+ border:2px solid #c7a45e;
+ border-radius:24px;
+ box-shadow:0 12px 40px #b99b5930;
+}
+
+.top {
+ color:#a7833f;
+ letter-spacing:3px;
+ font-size:11px;
+}
+
+.photo {
+ width:175px;
+ height:205px;
+ object-fit:cover;
+ border-radius:100px 100px 20px 20px;
+ border:4px solid #d3b575;
+ padding:4px;
+ margin:20px auto;
+}
+
+h1 {
+ color:#a7833f;
+ font-size:38px;
+ font-weight:normal;
+ margin:10px 0;
+}
+
+h2 {
+ font-size:22px;
+ font-weight:normal;
+ color:#66502d;
+}
+
+.message {
+ font:15px/1.9 Arial,sans-serif;
+ color:#665e50;
+}
+
+.line {
+ width:75px;
+ height:1px;
+ background:#c7a45e;
+ margin:24px auto;
+}
+
+.signature {
+ font-size:30px;
+ font-style:italic;
+ color:#9b773b;
+ margin-top:10px;
+}
+
+.fullname {
+ font: bold 12px Arial,sans-serif;
+ letter-spacing:2px;
+ margin-top:8px;
+}
+
+.footer {
+ color:#a7833f;
+ font:11px Arial,sans-serif;
+ letter-spacing:2px;
+ margin-top:25px;
+}
+
+.generator {
+ max-width:430px;
+ margin:20px auto;
+ padding:20px;
+ background:white;
+ border:1px solid #d7bd83;
+ border-radius:15px;
+ text-align:center;
+}
+
+input {
+ width:100%;
+ padding:13px;
+ border:1px solid #c7a45e;
+ border-radius:9px;
+ font-size:15px;
+ margin:10px 0;
+}
+
+button {
+ background:#a7833f;
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:13px;
+ width:100%;
+ font-size:15px;
+ margin-top:8px;
+}
+
+#result {
+ display:none;
+ overflow-wrap:anywhere;
+ margin-top:15px;
+ font:13px Arial,sans-serif;
+}
+</style>
+</head>
+
+<body>
+<div>
+
+<div class="card">
+
+<div class="top">A LITTLE NOTE OF GRATITUDE</div>
+
+<img src="akshat-photo.jpg"
+class="photo" alt="Akshat Pandey">
+
+<h1>Thank You ❤️</h1>
+
+<h2 id="person">Dear Friend,</h2>
+
+<p class="message">
+Thank you so much for remembering my birthday
+and making my day special.
+
+Your beautiful wishes and kind words
+truly mean a lot to me.
+
+I am grateful for your love,
+care and blessings.
+
+Thank you for being a part
+of my special day.
+</p>
+
+<div class="line"></div>
+
+<div class="message">With lots of gratitude,</div>
+
+<div class="signature">Akshat</div>
+
+<div class="fullname">AKSHAT PANDEY</div>
+
+<div class="footer">
+20 DECEMBER · THANK YOU
+</div>
+
+</div>
+
+<div class="generator" id="generator">
+
+<h3>✨ Create Your Personal Link</h3>
+
+<p>Enter your friend's name below.</p>
+
+<input id="friend" placeholder="Enter friend's name">
+
+<button onclick="createLink()">
+Create Thank You Link
+</button>
+
+<div id="result"></div>
+
+<button id="copy" style="display:none"
+onclick="copyLink()">
+Copy Link
+</button>
+
+</div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const receivedName = params.get("name");
+
+if(receivedName) {
+ document.getElementById("person").textContent =
+ "Dear " + receivedName + ",";
+
+ document.getElementById("generator").style.display="none";
+}
+
+let finalLink="";
+
+function createLink() {
+ const name=document.getElementById("friend").value.trim();
+
+ if(!name) {
+  alert("Please enter a name!");
+  return;
+ }
+
+ const url=new URL(location.href);
+ url.search="";
+ url.searchParams.set("name",name);
+
+ finalLink=url.href;
+
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").textContent=finalLink;
+
+ document.getElementById("copy").style.display="block";
+}
+
+function copyLink() {
+ navigator.clipboard.writeText(finalLink)
+ .then(()=>alert("Your personal link is copied!"))
+ .catch(()=>alert("Please copy the link manually."));
+}
+</script>
+
+</body>
+</html>
