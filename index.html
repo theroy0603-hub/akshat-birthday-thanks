@@ -1,18 +1,325 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Thank You | Akshat Pandey</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 35px 15px 60px;
+  background: #faf4e5;
+  color: #514a39;
+  font-family: Georgia, serif;
+}
+
+.wrapper {
+  max-width: 450px;
+  margin: auto;
+}
+
+.card {
+  background: #fffefa;
+  border: 2px solid #c9b477;
+  border-radius: 25px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(130,100,40,.08);
+}
+
+.small-title {
+  color: #a18b50;
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 28px;
+}
+
+.profile {
+  width: 145px;
+  height: 205px;
+  object-fit: cover;
+  object-position: center;
+  border: 5px solid #d0bd83;
+  border-radius: 80px 80px 18px 18px;
+  padding: 3px;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+  color: #a68b4b;
+  margin: 30px 0 15px;
+}
+
+.dear {
+  font-size: 23px;
+  margin-bottom: 25px;
+}
+
+.message {
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 2.1;
+  color: #57544b;
+}
+
+.line {
+  width: 80px;
+  height: 1px;
+  background: #cbbd91;
+  margin: 25px auto;
+}
+
+.gratitude {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.signature {
+  color: #a68b4b;
+  font-size: 31px;
+  font-style: italic;
+  margin: 15px 0 5px;
+}
+
+.name {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.date {
+  margin-top: 28px;
+  color: #a68b4b;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.generator {
+  background: #fffefa;
+  border: 1px solid #d7cba9;
+  border-radius: 17px;
+  padding: 25px 20px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.generator h2 {
+  font-size: 20px;
+}
+
+.generator p {
+  font-size: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #c9b477;
+  border-radius: 10px;
+  font-size: 15px;
+  margin: 12px 0;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #aa8740;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:active {
+  background: #8f7135;
+}
+
+#resultBox {
+  display: none;
+  margin-top: 18px;
+  padding: 12px;
+  background: #faf4e5;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#copyBtn {
+  display: none;
+}
+
+#messageCard {
+  display: none;
+}
+
+#photo {
+  display: block;
+  margin: auto;
+}
+
+@media(max-width: 380px) {
+  .card {
+    padding: 28px 17px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .message {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <div class="card">
+
+    <div class="small-title">
+      A LITTLE NOTE OF GRATITUDE
+    </div>
+
+    <img
+      src="./profile.jpg"
+      alt="Akshat Pandey"
+      class="profile"
+      id="photo"
+    >
+
+    <h1>Thank You ❤️</h1>
+
+    <div id="messageCard">
+
+      <div class="dear" id="person"></div>
+
+      <p class="message">
+        Thank you so much for remembering my birthday
+        and making my day special. Your beautiful wishes
+        and kind words truly mean a lot to me.
+        I am grateful for your love, care and blessings.
+        Thank you for being a part of my special day.
+      </p>
+
+      <div class="line"></div>
+
+      <div class="gratitude">
+        With lots of gratitude,
+      </div>
+
+      <div class="signature">Akshat</div>
+
+      <div class="name">AKSHAT PANDEY</div>
+
+      <div class="date">
+        20 DECEMBER · THANK YOU
+      </div>
+
+    </div>
+
+    <div id="defaultCard">
+
+      <div class="dear">Dear Friend,</div>
+
+      <p class="message">
+        Thank you so much for remembering my birthday
+        and making my day special. Your beautiful wishes
+        and kind words truly mean a lot to me.
+        I am grateful for your love, care and blessings.
+        Thank you for being a part of my special day.
+      </p>
+
+      <div class="line"></div>
+
+      <div class="gratitude">
+        With lots of gratitude,
+      </div>
+
+      <div class="signature">Akshat</div>
+
+      <div class="name">AKSHAT PANDEY</div>
+
+      <div class="date">
+        20 DECEMBER · THANK YOU
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="generator" id="generator">
+
+    <h2>✨ Create Your Personal Link</h2>
+
+    <p>Enter your friend's name below.</p>
+
+    <input
+      type="text"
+      id="friend"
+      placeholder="Enter friend's name"
+      maxlength="60"
+    >
+
+    <button onclick="createLink()">
+      Create Thank You Link
+    </button>
+
+    <div id="resultBox"></div>
+
+    <button id="copyBtn" onclick="copyLink()">
+      Copy Personal Link ❤️
+    </button>
+
+  </div>
+
+</div>
+
 <script>
+
 const params = new URLSearchParams(window.location.search);
 const receivedName = params.get("name");
 
-if (receivedName) {
-  document.getElementById("person").textContent =
-    "Dear " + receivedName + ",";
+const generator = document.getElementById("generator");
+const defaultCard = document.getElementById("defaultCard");
+const messageCard = document.getElementById("messageCard");
 
-  document.getElementById("generator").style.display = "none";
+if (receivedName && receivedName.trim() !== "") {
+
+  document.getElementById("person").textContent =
+    "Dear " + receivedName.trim() + ",";
+
+  defaultCard.style.display = "none";
+  messageCard.style.display = "block";
+  generator.style.display = "none";
+
+} else {
+
+  defaultCard.style.display = "block";
+  messageCard.style.display = "none";
+
 }
 
 let finalLink = "";
 
 function createLink() {
+
   const name = document.getElementById("friend").value.trim();
 
   if (!name) {
@@ -21,28 +328,61 @@ function createLink() {
   }
 
   const url = new URL(window.location.href);
+
   url.search = "";
+  url.hash = "";
+
   url.searchParams.set("name", name);
 
   finalLink = url.href;
 
-  const result = document.getElementById("result");
+  const result = document.getElementById("resultBox");
+
   result.style.display = "block";
   result.textContent = finalLink;
 
-  document.getElementById("copy").style.display = "block";
+  document.getElementById("copyBtn").style.display = "block";
+
 }
 
-function copyLink() {
+async function copyLink() {
+
   if (!finalLink) return;
 
-  navigator.clipboard.writeText(finalLink)
-    .then(() => alert("Your personal link is copied!"))
-    .catch(() => {
-      alert("Please copy this link manually: " + finalLink);
-    });
+  try {
+
+    await navigator.clipboard.writeText(finalLink);
+
+    alert("Your Personal Link is Copied! ❤️");
+
+  } catch (error) {
+
+    const textarea = document.createElement("textarea");
+
+    textarea.value = finalLink;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+
+    document.body.appendChild(textarea);
+
+    textarea.focus();
+    textarea.select();
+
+    const copied = document.execCommand("copy");
+
+    textarea.remove();
+
+    if (copied) {
+      alert("Your Personal Link is Copied! ❤️");
+    } else {
+      alert("Please copy the link manually from the screen.");
+    }
+
+  }
+
 }
+
 </script>
+
 </body>
 </html>
-
